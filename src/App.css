@@ -25,3 +25,16 @@ body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #
 .panel__body .panel__seg button:disabled { opacity: .4; cursor: not-allowed; }
 .app { background: #fff; }
 .panel__body .panel__seg button { white-space: nowrap; }
+
+/* prototype panel: dark, so it never blends into a light background UI */
+.panel { background: #17171f; border-color: #2c2c38; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); color: #fff; }
+.panel__head { color: #fff; }
+.panel__size { color: #9a9cb0; }
+.panel__body button { background: #26262f; color: #e8e9f0; }
+.panel__body button:hover { background: #31313c; }
+.panel__body button[data-on='true'] { background: #fff; color: #17171f; }
+.panel__seg { background: #26262f; }
+.panel__body .panel__seg button { background: transparent; color: #a9abbd; }
+.panel__body .panel__seg button:hover { background: #31313c; }
+.panel__body .panel__seg button[data-on='true'] { background: #fff; color: #17171f; box-shadow: none; }
+.panel__toast { color: #a9a4ff; }
