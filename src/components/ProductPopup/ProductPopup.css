@@ -1,0 +1,142 @@
+/* Design tokens (from the Figma file) */
+.pp {
+  --pp-width: 340px;
+  --pp-pad: 8px;
+  --pp-radius: 20px;
+  --pp-graphic-radius: 14px;
+  --pp-surface: #ffffff;
+  --pp-border: #e3eaf5;
+  --pp-slot: #e7e9ef;
+  --pp-ink: #17171f;
+  --pp-muted: #5c5e70;
+  --pp-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.06), 0 20px 50px -10px rgba(27, 42, 85, 0.2);
+  --pp-ease: cubic-bezier(0.22, 0.9, 0.24, 1);
+
+  box-sizing: border-box;
+  width: var(--pp-width);
+  padding: var(--pp-pad);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+  box-shadow: var(--pp-shadow);
+  font-family: 'Figtree', system-ui, sans-serif;
+  color: var(--pp-ink);
+
+  /* enter / exit */
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transform-origin: 100% 100%;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.pp[data-open='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 360ms ease, transform 520ms var(--pp-ease);
+}
+
+.pp *,
+.pp *::before,
+.pp *::after {
+  box-sizing: border-box;
+}
+
+.pp__graphic {
+  position: relative;
+  height: 182px;
+  overflow: hidden;
+  border-radius: var(--pp-graphic-radius);
+  background: var(--pp-slot);
+}
+.pp__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #e3e7ef;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4a4a55;
+  box-shadow: 0 2px 6px rgba(27, 42, 85, 0.08);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.pp__close:hover {
+  background: #eef0f5; /* same colour, slightly darker: no shadow or colour change */
+}
+.pp__close:focus-visible,
+.pp__cta:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.pp__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 12px 12px;
+}
+.pp__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pp__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+}
+.pp__description {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 21px;
+  color: var(--pp-muted);
+}
+
+.pp__cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 49px;
+  padding: 0;
+  border: 1.11px solid rgba(255, 255, 255, 0.45);
+  border-radius: 13.3px;
+  background: linear-gradient(180deg, #6f68f2 0%, #4f46e5 55%, #4038c9 100%);
+  box-shadow: 0 1.11px 2.22px rgba(42, 35, 122, 0.18), 0 6.66px 17.77px -4.44px rgba(79, 70, 229, 0.32),
+    inset 0 1.11px 0 rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font: 600 16.66px/22px 'Figtree', system-ui, sans-serif;
+  white-space: pre;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.pp__cta:hover {
+  filter: brightness(0.94); /* same colour, slightly darker */
+}
+.pp__cta:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp,
+  .pp[data-open='true'] {
+    transition: opacity 120ms ease;
+    transform: none;
+  }
+}

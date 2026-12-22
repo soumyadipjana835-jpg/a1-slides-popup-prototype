@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: #eceef3; font-family: 'Figtree', system-ui, sans-serif; color: #17171f; }
+
+.app { display: flex; flex-direction: column; align-items: center; height: 100%; }
+.stage-wrap { margin-top: 0; overflow: hidden; border-radius: 0; flex: none; }
+.stage { position: relative; transform-origin: 0 0; overflow: hidden; background: #fff; }
+.stage__bg { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+/* bottom-right, 28px from the edges, as in the Figma frame */
+.stage__popup { position: absolute; right: 28px; bottom: 28px; }
+
+.bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; width: 100%; background: #fff; border-top: 1px solid #e3e6ee; font-size: 13px; }
+.bar__label { font-weight: 600; color: #5c5e70; margin-right: 4px; }
+.bar__seg { display: inline-flex; padding: 3px; background: #f1f2f6; border-radius: 10px; }
+.bar__seg button, .bar__replay { font: 500 13px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
+.bar__seg button { padding: 6px 12px; border-radius: 8px; background: transparent; color: #5c5e70; }
+.bar__seg button[data-on='true'] { background: #fff; color: #17171f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.bar__replay { padding: 8px 14px; border-radius: 10px; background: #17171f; color: #fff; }
+.bar__replay:hover { background: #2b2b35; }
+.bar__toast { margin-left: auto; color: #4f46e5; font-weight: 500; }
+.bar__sound { padding: 6px 12px; border-radius: 10px; background: #f1f2f6; color: #5c5e70; font: 500 13px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
+.bar__sound[data-on='true'] { background: #17171f; color: #fff; }
