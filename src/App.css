@@ -4,12 +4,12 @@ body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #
 
 .app { position: relative; width: 100%; height: 100%; overflow: hidden; }
 /* editor UI at its natural 1440×900 size, anchored top-left, cropped by the window */
-.app__bg { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; max-width: none; user-select: none; }
+.app__bg { position: absolute; top: 0; left: 0; max-width: none; width: 1440px; height: 900px; user-select: none; }
 /* popup pinned bottom-right, 28px from the window edges at any size */
 .app__popup { position: absolute; right: 28px; bottom: 28px; }
 @media (max-width: 420px) { .app__popup { right: 12px; bottom: 12px; } }
 
-.panel { position: absolute; top: 12px; left: 12px; z-index: 10; min-width: 150px; background: rgba(255, 255, 255, 0.96); border: 1px solid #e3e6ee; border-radius: 12px; box-shadow: 0 6px 20px rgba(23, 23, 31, 0.12); font-size: 12.5px; overflow: hidden; }
+.panel { position: absolute; bottom: 12px; left: 12px; z-index: 10; min-width: 150px; background: rgba(255, 255, 255, 0.96); border: 1px solid #e3e6ee; border-radius: 12px; box-shadow: 0 6px 20px rgba(23, 23, 31, 0.12); font-size: 12.5px; overflow: hidden; }
 .panel button { font: 500 12.5px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
 .panel__head { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 8px 12px; background: transparent; color: #17171f; font-weight: 600; }
 .panel__size { color: #5c5e70; font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -24,3 +24,4 @@ body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #
 .panel__body .panel__seg button[data-on='true'] { background: #fff; color: #17171f; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
 .panel__body .panel__seg button:disabled { opacity: .4; cursor: not-allowed; }
 .app { background: #fff; }
+.panel__body .panel__seg button { white-space: nowrap; }

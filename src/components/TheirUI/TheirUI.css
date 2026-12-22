@@ -1,0 +1,49 @@
+.tu { position: absolute; inset: 0; display: flex; flex-direction: column; background: #f4f5f8; font-family: 'Figtree', system-ui, sans-serif; color: #17171f; overflow: hidden; }
+.tu__bar { flex: none; height: 55px; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: #f3f3f5; border-bottom: 1px solid #e6e8ef; }
+.tu__dots { display: flex; gap: 8px; }
+.tu__dots i { width: 13px; height: 13px; border-radius: 50%; background: #dcdde3; }
+.tu__url { flex: 1; max-width: 836px; height: 32px; line-height: 32px; padding: 0 18px; border-radius: 999px; background: #fff; font-size: 15px; color: #3a3a46; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu__body { flex: 1; min-height: 0; display: flex; }
+
+.tu__rail { flex: none; width: 96px; padding: 18px 0; display: flex; flex-direction: column; align-items: center; background: #fff; border-right: 1px solid #e6e8ef; }
+.tu__plus { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #4f46e5; color: #fff; margin-bottom: 14px; }
+.tu__search { display: grid; place-items: center; height: 34px; color: #3a3a46; margin-bottom: 4px; }
+.tu__nav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 48px; height: 52px; border-radius: 12px; margin-bottom: 15px; }
+.tu__nav[data-active='true'] { background: #eceefb; }
+.tu__nav small { font-size: 12px; font-weight: 500; color: #5c5e70; }
+.tu__nav[data-active='true'] small { color: #17171f; }
+
+.tu__main { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; padding: 0 clamp(12px, 5vw, 85px) 0 clamp(12px, 4vw, 66px); }
+.tu__crumbs { display: flex; align-items: center; gap: 8px; padding: 24px 0 15px; font-size: 16px; color: #3a3a46; }
+.tu__crumbs i { color: #a0a3b3; font-style: normal; }
+.tu__crumbs b { color: #17171f; font-weight: 700; }
+
+.tu__card { background: #fff; border: 1px solid #e6e8ef; border-radius: 22px 22px 0 0; border-bottom: 0; padding: 14px 20px 12px; }
+.tu__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 34px; }
+.tu__title { display: flex; align-items: center; gap: 10px; font-size: 17px; white-space: nowrap; }
+.tu__title i { color: #a0a3b3; font-style: normal; }
+.tu__docicon { color: #4f46e5; display: inline-flex; margin-right: -2px; }
+.tu__actions { display: flex; align-items: center; gap: 10px; }
+.tu__btn { display: inline-flex; align-items: center; gap: 7px; height: 33px; padding: 0 15px; border: 1px solid #e3e6ee; border-radius: 999px; font-size: 16px; background: #fff; white-space: nowrap; }
+.tu__btn--primary { background: #4f46e5; border-color: #4f46e5; color: #fff; font-weight: 500; gap: 6px; }
+.tu__invite { display: inline-flex; color: #3a3a46; padding: 0 2px; }
+.tu__menu { display: flex; gap: 25px; margin: 14px 0 10px; font-size: 16px; flex-wrap: wrap; }
+.tu__tools { display: flex; align-items: center; gap: 19px; height: 33px; padding: 0 18px; background: #f1f2f6; border-radius: 999px; font-size: 15.5px; color: #3a3a46; overflow: hidden; white-space: nowrap; }
+.tu__tools span { display: inline-flex; }
+.tu__tools b, .tu__tools em, .tu__tools u { font-size: 16px; }
+.tu__tools .tu__txt { margin-right: -2px; }
+
+.tu__page { align-self: center; width: min(810px, 100%); flex: 1; background: #fff; border-left: 1px solid #eceef3; border-right: 1px solid #eceef3; padding: 24px clamp(16px, 8%, 65px); overflow: hidden; }
+.tu__page h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.25; color: #2a27a3; font-weight: 700; }
+.tu__page h2 { margin: 24px 0 8px; font-size: 23px; line-height: 1.3; color: #2a27a3; font-weight: 700; }
+.tu__page p { margin: 0 0 10px; font-size: 17px; line-height: 26px; color: #26262e; }
+
+@media (max-width: 760px) {
+  .tu__rail { display: none; }
+  .tu__bar { display: none; }
+  .tu__tools span:nth-of-type(n+6), .tu__tools b, .tu__tools em, .tu__tools u { display: none; }
+  .tu__actions .tu__btn:not(.tu__btn--primary), .tu__invite { display: none; }
+  .tu__page h1 { font-size: 25px; }
+  .tu__page h2 { font-size: 20px; }
+  .tu__page p { font-size: 15.5px; }
+}
