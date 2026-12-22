@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './ProductPopup.css';
 
 export interface ProductPopupProps {
@@ -7,9 +7,8 @@ export interface ProductPopupProps {
   title: string;
   description: string;
   ctaLabel: string;
-  /** 16:9 video for the graphic slot. Falls back to the grey slot when omitted. */
-  videoSrc?: string;
-  posterSrc?: string;
+  /** 16:9 videos for the graphic slot. They play back to back, then loop from the first. */
+  videos?: { src: string; poster?: string }[];
   /** Videos start muted (browsers also require it for autoplay). */
   muted?: boolean;
   onClose: () => void;
@@ -21,33 +20,47 @@ export interface ProductPopupProps {
 /**
  * Non-modal in-product popup: graphic on top (with the close button in its
  * top-right corner), then headline, subheadline and a single CTA.
- * Layout, spacing and colours come from the Figma frame "B · original (8px padding)".
+ * Layout, spacing and colours come from the Figma frame "B · original, 6px graphic inset".
  */
 export function ProductPopup({
   open,
   title,
   description,
   ctaLabel,
-  videoSrc,
-  posterSrc,
+  videos = [],
   muted = true,
   onClose,
   onCtaClick,
   enterDelay = 0,
 }: ProductPopupProps) {
-  const video = useRef<HTMLVideoElement>(null);
+  const els = useRef<(HTMLVideoElement | null)[]>([]);
+  const [active, setActive] = useState(0);
 
-  // Play the video only while the popup is on screen.
+  // Play the active video only while the popup is on screen; restart the playlist on open.
   useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    if (open) {
+    if (!open) {
+      els.current.forEach((el) => el?.pause());
+      return;
+    }
+    setActive(0);
+    els.current.forEach((el, i) => {
+      if (!el) return;
+      el.currentTime = 0;
+      if (i === 0) void el.play().catch(() => {});
+      else el.pause();
+    });
+  }, [open]);
+
+  // When one video ends, start the next (the last one hands over to the first).
+  const next = (i: number) => {
+    const n = (i + 1) % videos.length;
+    const el = els.current[n];
+    if (el) {
       el.currentTime = 0;
       void el.play().catch(() => {});
-    } else {
-      el.pause();
     }
-  }, [open, videoSrc]);
+    setActive(n);
+  };
 
   // Escape closes the popup.
   useEffect(() => {
@@ -66,19 +79,21 @@ export function ProductPopup({
       style={{ transitionDelay: open ? `${enterDelay}ms` : '0ms' }}
     >
       <div className="pp__graphic">
-        {videoSrc && (
+        {videos.map((v, i) => (
           <video
-            ref={video}
-            key={videoSrc}
+            key={v.src}
+            ref={(el) => { els.current[i] = el; }}
             className="pp__video"
-            src={videoSrc}
-            poster={posterSrc}
+            data-active={active === i}
+            src={v.src}
+            poster={v.poster}
             muted={muted}
-            loop
+            loop={videos.length === 1}
             playsInline
             preload="auto"
+            onEnded={() => videos.length > 1 && next(i)}
           />
-        )}
+        ))}
         <button type="button" className="pp__close" aria-label="Close" onClick={onClose} tabIndex={open ? 0 : -1}>
           <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
             <path d="M1 1l7 7M8 1L1 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

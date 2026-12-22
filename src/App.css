@@ -1,22 +1,20 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
-body { background: #eceef3; font-family: 'Figtree', system-ui, sans-serif; color: #17171f; }
+body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #17171f; overflow: hidden; }
 
-.app { display: flex; flex-direction: column; align-items: center; height: 100%; }
-.stage-wrap { margin-top: 0; overflow: hidden; border-radius: 0; flex: none; }
-.stage { position: relative; transform-origin: 0 0; overflow: hidden; background: #fff; }
-.stage__bg { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
-/* bottom-right, 28px from the edges, as in the Figma frame */
-.stage__popup { position: absolute; right: 28px; bottom: 28px; }
+.app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+/* editor UI at its natural 1440×900 size, anchored top-left, cropped by the window */
+.app__bg { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; max-width: none; user-select: none; }
+/* popup pinned bottom-right, 28px from the window edges at any size */
+.app__popup { position: absolute; right: 28px; bottom: 28px; }
+@media (max-width: 420px) { .app__popup { right: 12px; bottom: 12px; } }
 
-.bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; width: 100%; background: #fff; border-top: 1px solid #e3e6ee; font-size: 13px; }
-.bar__label { font-weight: 600; color: #5c5e70; margin-right: 4px; }
-.bar__seg { display: inline-flex; padding: 3px; background: #f1f2f6; border-radius: 10px; }
-.bar__seg button, .bar__replay { font: 500 13px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
-.bar__seg button { padding: 6px 12px; border-radius: 8px; background: transparent; color: #5c5e70; }
-.bar__seg button[data-on='true'] { background: #fff; color: #17171f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
-.bar__replay { padding: 8px 14px; border-radius: 10px; background: #17171f; color: #fff; }
-.bar__replay:hover { background: #2b2b35; }
-.bar__toast { margin-left: auto; color: #4f46e5; font-weight: 500; }
-.bar__sound { padding: 6px 12px; border-radius: 10px; background: #f1f2f6; color: #5c5e70; font: 500 13px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
-.bar__sound[data-on='true'] { background: #17171f; color: #fff; }
+.panel { position: absolute; top: 12px; left: 12px; z-index: 10; min-width: 150px; background: rgba(255, 255, 255, 0.96); border: 1px solid #e3e6ee; border-radius: 12px; box-shadow: 0 6px 20px rgba(23, 23, 31, 0.12); font-size: 12.5px; overflow: hidden; }
+.panel button { font: 500 12.5px 'Figtree', system-ui, sans-serif; border: 0; cursor: pointer; }
+.panel__head { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 8px 12px; background: transparent; color: #17171f; font-weight: 600; }
+.panel__size { color: #5c5e70; font-variant-numeric: tabular-nums; font-weight: 500; }
+.panel__body { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; }
+.panel__body button { padding: 7px 10px; border-radius: 8px; background: #f1f2f6; color: #17171f; text-align: left; }
+.panel__body button:hover { background: #e7e9ef; }
+.panel__body button[data-on='true'] { background: #17171f; color: #fff; }
+.panel__toast { color: #4f46e5; font-weight: 500; padding: 2px 4px; max-width: 170px; }
