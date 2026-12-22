@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProductPopup } from './components/ProductPopup/ProductPopup';
-import bg from './assets/bg-editor.png';
 import './App.css';
 
 // Played back to back, then looped.
@@ -9,7 +8,23 @@ const PLAYLIST = [
   { src: '/media/promo-30s.mp4', poster: '/media/promo-30s-poster.jpg' },
 ];
 
+// Background UIs to test the popup on. Drop a screenshot of their UI at
+// public/backgrounds/their-ui.png and it appears here automatically.
+const BACKGROUNDS = [
+  { id: 'mine', label: 'My UI', src: '/backgrounds/my-ui.png' },
+  { id: 'theirs', label: 'Their UI', src: '/backgrounds/their-ui.png' },
+  { id: 'none', label: 'Off', src: '' },
+] as const;
+
 export function App() {
+  const [bgId, setBgId] = useState<(typeof BACKGROUNDS)[number]['id']>('mine');
+  const [hasTheirs, setHasTheirs] = useState(false);
+  useEffect(() => {
+    fetch('/backgrounds/their-ui.png', { method: 'HEAD' })
+      .then((r) => setHasTheirs(r.ok && (r.headers.get('content-type') ?? '').startsWith('image')))
+      .catch(() => setHasTheirs(false));
+  }, []);
+  const bg = BACKGROUNDS.find((b) => b.id === bgId)!;
   const [open, setOpen] = useState(false);
   const [sound, setSound] = useState(false); // videos start muted
   const [toast, setToast] = useState('');
@@ -38,7 +53,7 @@ export function App() {
   return (
     <div className="app">
       {/* Background UI fills the window at its real size; the popup is pinned to the window corner. */}
-      <img className="app__bg" src={bg} alt="" draggable={false} />
+      {bg.src && <img className="app__bg" src={bg.src} alt="" draggable={false} />}
       <div className="app__popup">
         <ProductPopup
           open={open}
@@ -60,6 +75,20 @@ export function App() {
         </button>
         {panel && (
           <div className="panel__body">
+            <div className="panel__seg" role="group" aria-label="Background UI">
+              {BACKGROUNDS.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  data-on={bgId === b.id}
+                  disabled={b.id === 'theirs' && !hasTheirs}
+                  title={b.id === 'theirs' && !hasTheirs ? 'Add public/backgrounds/their-ui.png' : undefined}
+                  onClick={() => setBgId(b.id)}
+                >
+                  {b.label}
+                </button>
+              ))}
+            </div>
             <button type="button" data-on={sound} onClick={() => setSound((v) => !v)}>
               Sound: {sound ? 'on' : 'off'}
             </button>

@@ -36,7 +36,7 @@ npm run build
 - Position it where you need it. In the prototype it sits bottom-right, 28px from the edges (see `.stage__popup` in `src/App.css`).
 
 ## Prototype page
-`src/App.tsx` shows the popup over the editor UI (Figma export at 2x, `src/assets/bg-editor.png`). The background fills the window at its real size, so resizing the window shows how the popup behaves at desktop and compact widths (the popup stays 28px from the bottom-right corner). The panel top-left shows the window size, toggles sound (off by default) and replays the popup.
+`src/App.tsx` shows the popup over the editor UI (Figma export at 2x, `public/backgrounds/my-ui.png`). The background fills the window at its real size, so resizing the window shows how the popup behaves at desktop and compact widths (the popup stays 28px from the bottom-right corner). The panel top-left shows the window size, toggles sound (off by default) and replays the popup.
 
 ## Assets
 `public/media/` holds the two videos at their original quality (2560×1440, H.264) plus poster frames.

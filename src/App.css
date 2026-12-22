@@ -18,3 +18,9 @@ body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #
 .panel__body button:hover { background: #e7e9ef; }
 .panel__body button[data-on='true'] { background: #17171f; color: #fff; }
 .panel__toast { color: #4f46e5; font-weight: 500; padding: 2px 4px; max-width: 170px; }
+
+.panel__seg { display: flex; padding: 3px; gap: 2px; background: #f1f2f6; border-radius: 9px; }
+.panel__body .panel__seg button { flex: 1; padding: 5px 8px; text-align: center; background: transparent; color: #5c5e70; }
+.panel__body .panel__seg button[data-on='true'] { background: #fff; color: #17171f; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+.panel__body .panel__seg button:disabled { opacity: .4; cursor: not-allowed; }
+.app { background: #fff; }
