@@ -76,8 +76,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(16, 16, 36, 0.38); /* quiet glass chip: sits in the video, does not compete with it */
-  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.62); /* light, see-through white: quiet over the video */
+  color: #4a4d5e;
   box-shadow: none;
   cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
@@ -92,8 +92,8 @@
   transform: scale(0.94);
 }
 .pp__close:hover {
-  background: rgba(16, 16, 36, 0.55); /* slightly darker on hover */
-  color: #fff;
+  background: rgba(255, 255, 255, 0.78); /* a little more solid on hover */
+  color: #17171f;
 }
 .pp__close:focus-visible,
 .pp__cta:focus-visible {
