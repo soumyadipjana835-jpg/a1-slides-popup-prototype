@@ -74,13 +74,22 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid #e3e7ef;
+  border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  color: #4a4a55;
-  box-shadow: 0 2px 6px rgba(27, 42, 85, 0.08);
+  background: #ffffff; /* solid: stays crisp on dark and light video frames */
+  color: #2a2a33;
+  box-shadow: 0 1px 3px rgba(10, 14, 40, 0.18);
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+/* 28px chip, 44px touch target */
+.pp__close::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.pp__close:active {
+  transform: scale(0.94);
 }
 .pp__close:hover {
   background: #eef0f5; /* same colour, slightly darker: no shadow or colour change */
