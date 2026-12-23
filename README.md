@@ -26,6 +26,8 @@ npm run build
   ctaLabel="Create a presentation"
   videos={[{ src: "/media/demo-10s.mp4" }, { src: "/media/promo-30s.mp4" }]} // play back to back, then loop
   muted            // default: videos start muted (browsers need it for autoplay)
+  variant="card"    // "card" (floating pop-up) or "sheet" (mobile bottom sheet, swipe down to close)
+  backdrop         // optional: light blur + dim behind the popup (used on mobile)
   onClose={() => setOpen(false)}
   onCtaClick={() => startFlow()}
 />
@@ -33,10 +35,14 @@ npm run build
 - Enter / exit animation is driven by `open` (CSS transitions; reduced-motion respected).
 - The video plays only while the popup is open; Escape closes it.
 - Hover = same colour, slightly darker. No colour change or extra shadow on hover.
+- Mobile (≤ 760px): the prototype centres the card, or shows the bottom sheet, over a light backdrop (2px blur, 30% dim). The sheet keeps the card's inset system: 6px around the graphic, 21px text inset.
 - Position it where you need it. In the prototype it sits bottom-right, 28px from the edges (see `.stage__popup` in `src/App.css`).
 
 ## Prototype page
-`src/App.tsx` shows the popup over the editor UI (Figma export at 2x, `public/backgrounds/my-ui.png`). The background fills the window at its real size, so resizing the window shows how the popup behaves at desktop and compact widths (the popup stays 28px from the bottom-right corner). The panel top-left shows the window size, toggles sound (off by default) and replays the popup.
+`src/App.tsx` shows the popup over a background UI and fills the window at its real size, so resizing shows desktop and mobile behaviour. The dark panel (bottom-left on desktop, top-left on phones) has:
+- **Background:** My UI (Figma export, `public/backgrounds/my-ui.png`), Their UI (a responsive rebuild in `src/components/TheirUI/`, with a bottom tab bar on mobile), or Off.
+- **Mobile style** (≤ 760px): Pop-up or Bottom sheet.
+- **Sound** (off by default) and **Replay popup**.
 
 ## Assets
 `public/media/` holds the two videos at their original quality (2560×1440, H.264) plus poster frames.
