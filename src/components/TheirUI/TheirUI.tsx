@@ -96,6 +96,16 @@ export function TheirUI() {
           </article>
         </main>
       </div>
+
+      {/* mobile: the left rail becomes a bottom tab bar */}
+      <nav className="tu__tabs">
+        {NAV.map((n) => (
+          <span key={n.label} className="tu__tab" data-active={n.active}>
+            <span style={{ color: n.color }}><Ic d={n.d} size={22} /></span>
+            <small>{n.label}</small>
+          </span>
+        ))}
+      </nav>
     </div>
   );
 }

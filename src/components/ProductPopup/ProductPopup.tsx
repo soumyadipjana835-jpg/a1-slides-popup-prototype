@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent as RPointerEvent } from 'react';
 import './ProductPopup.css';
 
 export interface ProductPopupProps {
@@ -13,6 +14,10 @@ export interface ProductPopupProps {
   muted?: boolean;
   onClose: () => void;
   onCtaClick: () => void;
+  /** 'card' = floating pop-up (default). 'sheet' = bottom sheet for mobile, swipe down to dismiss. */
+  variant?: 'card' | 'sheet';
+  /** Softly blurs and tints the page behind the popup; clicking it closes the popup. */
+  backdrop?: boolean;
   /** Delay before the enter animation, in ms. */
   enterDelay?: number;
 }
@@ -31,8 +36,25 @@ export function ProductPopup({
   muted = true,
   onClose,
   onCtaClick,
+  variant = 'card',
+  backdrop = false,
   enterDelay = 0,
 }: ProductPopupProps) {
+  const [dragY, setDragY] = useState<number | null>(null);
+  const startY = useRef(0);
+  const onDragStart = (e: RPointerEvent) => {
+    startY.current = e.clientY;
+    setDragY(0);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onDragMove = (e: RPointerEvent) => {
+    if (dragY === null) return;
+    setDragY(Math.max(0, e.clientY - startY.current));
+  };
+  const onDragEnd = () => {
+    if (dragY !== null && dragY > 90) onClose();
+    setDragY(null);
+  };
   const els = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(0);
 
@@ -71,14 +93,32 @@ export function ProductPopup({
   }, [open, onClose]);
 
   return (
+    <>
+    {backdrop && <div className="pp__scrim" data-open={open} onClick={onClose} aria-hidden="true" />}
     <aside
-      className="pp"
+      className={`pp pp--${variant}`}
       data-open={open}
+      data-dragging={dragY !== null}
       aria-label={title}
       aria-hidden={!open}
-      style={{ transitionDelay: open ? `${enterDelay}ms` : '0ms' }}
+      style={{
+        transitionDelay: open ? `${enterDelay}ms` : '0ms',
+        ...(dragY !== null ? { transform: `translateY(${dragY}px)` } : null),
+      }}
     >
       <div className="pp__graphic">
+        {variant === 'sheet' && (
+          <div
+            className="pp__handle"
+            onPointerDown={onDragStart}
+            onPointerMove={onDragMove}
+            onPointerUp={onDragEnd}
+            onPointerCancel={onDragEnd}
+            aria-hidden="true"
+          >
+            <span />
+          </div>
+        )}
         {videos.map((v, i) => (
           <video
             key={v.src}
@@ -112,5 +152,6 @@ export function ProductPopup({
         </button>
       </div>
     </aside>
+    </>
   );
 }

@@ -13,6 +13,8 @@
   --pp-ease: cubic-bezier(0.22, 0.9, 0.24, 1);
 
   box-sizing: border-box;
+  position: relative;
+  z-index: 1; /* above the backdrop */
   width: var(--pp-width);
   padding: var(--pp-pad);
   border: 1px solid var(--pp-border);
@@ -60,10 +62,6 @@
 }
 .pp__video[data-active='true'] { opacity: 1; }
 
-/* small windows: shrink to fit, keep a 12px margin */
-@media (max-width: 420px) {
-  .pp { width: min(var(--pp-width), calc(100vw - 24px)); }
-}
 
 .pp__close {
   position: absolute;
@@ -158,4 +156,78 @@
     transition: opacity 120ms ease;
     transform: none;
   }
+}
+
+/* ---- Mobile: card shrinks to fit, graphic never takes more than a third of the height ---- */
+.pp__graphic { max-height: 36vh; }
+@media (max-width: 760px) {
+  .pp--card { width: min(var(--pp-width), calc(100vw - 24px)); }
+}
+
+/* ---- Mobile: bottom sheet. Same inset system as the card: 6px around the graphic, 21px text inset ---- */
+.pp--sheet {
+  width: 100vw;
+  max-width: 560px;
+  border-width: 1px 0 0;
+  border-radius: 28px 28px 0 0; /* 28 - 6 inset = 22px graphic radius, concentric */
+  padding: var(--pp-pad) var(--pp-pad) 0;
+  transform-origin: 50% 100%;
+  transform: translateY(100%);
+  opacity: 1;
+  box-shadow: 0 -10px 40px -8px rgba(27, 42, 85, 0.22), 0 -1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 260ms ease;
+}
+.pp--sheet[data-open='true'] {
+  transform: none;
+  transition: transform 520ms var(--pp-ease);
+}
+.pp--sheet[data-dragging='true'] { transition: none; }
+.pp--sheet .pp__graphic {
+  border-radius: 22px;
+}
+.pp--sheet .pp__body { gap: 24px; padding-top: 20px; }
+.pp--sheet .pp__text { gap: 10px; }
+.pp--sheet .pp__title { font-size: 25px; line-height: 30px; letter-spacing: -0.01em; }
+.pp--sheet .pp__description { font-size: 16px; line-height: 24px; text-wrap: wrap; }
+.pp--sheet .pp__cta { height: 54px; border-radius: 15px; font-size: 17.5px; }
+.pp--sheet .pp__close { top: 12px; right: 12px; }
+.pp--sheet .pp__body { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+.pp--sheet .pp__title { text-wrap: balance; }
+
+/* grab handle sits on the graphic, so the top inset stays 6px like left and right */
+.pp__handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 14px;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+}
+.pp__handle span { width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.6); }
+
+/* ---- Backdrop: light blur plus a soft dim, covering the whole screen (Duolingo-style) ----
+   The blur and the dim fade in together (no pop). */
+.pp__scrim {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(18, 18, 28, 0);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
+  pointer-events: none;
+  transition: background-color 240ms ease, -webkit-backdrop-filter 240ms ease, backdrop-filter 240ms ease;
+}
+.pp__scrim[data-open='true'] {
+  background-color: rgba(28, 28, 46, 0.3);
+  -webkit-backdrop-filter: blur(2px) saturate(1);
+  backdrop-filter: blur(2px) saturate(1);
+  pointer-events: auto;
+  transition: background-color 420ms ease, -webkit-backdrop-filter 420ms ease, backdrop-filter 420ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp__scrim, .pp__scrim[data-open='true'] { transition: none; }
 }
