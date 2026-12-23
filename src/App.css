@@ -48,6 +48,12 @@ body { background: #fff; font-family: 'Figtree', system-ui, sans-serif; color: #
   .app__popup[data-mode='card'] > * { pointer-events: auto; }
   .app__popup[data-mode='sheet'] { left: 0; right: 0; bottom: 0; display: flex; justify-content: center; pointer-events: none; }
   .app__popup[data-mode='sheet'] > * { pointer-events: auto; }
+  /* corner card: the same card, scaled down as a whole and parked bottom-right above the tab bar.
+     No backdrop, the page behind stays fully usable. */
+  .app__popup[data-mode='corner'] { right: 12px; bottom: 12px; transform: scale(0.72); transform-origin: 100% 100%; }
+  /* mild shadow, with extra weight on the left (the open side of a right-docked card) */
+  .app__popup[data-mode='corner'] .pp { box-shadow: 0 1px 3px rgba(20, 24, 50, 0.09), -8px 4px 20px -6px rgba(27, 42, 85, 0.18), 0 9px 22px -6px rgba(27, 42, 85, 0.25); }
+  .app__popup[data-mode='corner'][data-bg='theirs'] { bottom: calc(70px + 12px + env(safe-area-inset-bottom, 0px)); }
   .panel { bottom: auto; top: 8px; left: 8px; }
 }
 

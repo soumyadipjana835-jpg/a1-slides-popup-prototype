@@ -22,7 +22,7 @@ export function App() {
   const [sound, setSound] = useState(false); // videos start muted
   const [toast, setToast] = useState('');
   const [panel, setPanel] = useState(innerWidth > 760); // collapsed by default on phones
-  const [mobileStyle, setMobileStyle] = useState<'card' | 'sheet'>('card');
+  const mobileStyle = 'corner' as const; // approved mobile style; pop-up and bottom sheet options removed
   const [size, setSize] = useState({ w: innerWidth, h: innerHeight });
   const timer = useRef<number | undefined>(undefined);
 
@@ -43,12 +43,6 @@ export function App() {
     clearTimeout(replayTimer.current);
     setOpen(false);
     replayTimer.current = window.setTimeout(() => setOpen(true), 300);
-  };
-  // Tapping the style that is already active does nothing; switching always shows the popup in the new style.
-  const pickStyle = (v: 'card' | 'sheet') => {
-    if (v === mobileStyle) return;
-    setMobileStyle(v);
-    replay();
   };
 
   const onClose = useCallback(() => setOpen(false), []);
@@ -71,8 +65,8 @@ export function App() {
           ctaLabel="Create a presentation"
           videos={PLAYLIST}
           muted={!sound}
-          variant={isMobile && mobileStyle === 'sheet' ? 'sheet' : 'card'}
-          backdrop={isMobile}
+          variant="card"
+          backdrop={false}
           onClose={onClose}
           onCtaClick={onCta}
         />
@@ -101,8 +95,7 @@ export function App() {
             <div className="panel__group" data-dim={!isMobile}>
               <span>Mobile style{!isMobile ? ' · ≤ 760px' : ''}</span>
               <div className="panel__seg" role="group" aria-label="Mobile style">
-                <button type="button" data-on={mobileStyle === 'card'} onClick={() => pickStyle('card')}>Pop-up</button>
-                <button type="button" data-on={mobileStyle === 'sheet'} onClick={() => pickStyle('sheet')}>Bottom sheet</button>
+                <button type="button" data-on={true} onClick={replay}>Corner card</button>
               </div>
             </div>
             <button type="button" data-on={sound} onClick={() => setSound((v) => !v)}>
